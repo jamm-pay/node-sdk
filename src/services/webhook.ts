@@ -330,6 +330,7 @@ export default {
         } catch (error: unknown) {
             throw new Error(
                 `Jamm webhook verification failed: ${(error as Error).message}`,
+                { cause: error },
             );
         }
     },
@@ -374,6 +375,7 @@ export default {
         } catch (error: unknown) {
             throw new Error(
                 `Jamm webhook verification failed: ${(error as Error).message}`,
+                { cause: error },
             );
         }
     },
