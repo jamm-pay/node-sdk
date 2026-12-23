@@ -3,7 +3,7 @@
   "description": "Jamm SDK",
   "author": "Jamm <support@jamm-pay.jp> (https://jamm-pay.jp)",
   "license": "MIT",
-  "version": "0.0.0",
+  "version": "0.16.1",
   "type": "module",
   "exports": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -12,9 +12,7 @@
   },
   "scripts": {
     "build": "tsc && mkdir -p report && api-extractor run --local",
-    "lint": "eslint --fix . --ignore-pattern 'dist/*'",
-    "test": "vitest run src --coverage",
-    "e2e": "vitest run --test-timeout=30000"
+    "lint": "eslint --fix . --ignore-pattern 'dist/*'"
   },
   "dependencies": {
     "@bufbuild/buf": "^1.75.0",
@@ -27,7 +25,7 @@
   "devDependencies": {
     "@eslint/js": "^9.25.1",
     "@faker-js/faker": "^10.6.0",
-    "@microsoft/api-extractor": "7.58.7",
+    "@microsoft/api-extractor": "7.61.0",
     "@types/node": "22.20.5",
     "@typescript-eslint/eslint-plugin": "^8.31.1",
     "@typescript-eslint/parser": "^8.31.1",
@@ -37,7 +35,7 @@
     "eslint-plugin-unused-imports": "4.4.1",
     "tsx": "4.23.15",
     "typescript": "^5.8.3",
-    "typescript-eslint": "8.72.0",
+    "typescript-eslint": "8.76.0",
     "vitest": "^4.1.11"
   }
 }

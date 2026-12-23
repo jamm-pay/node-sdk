@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.1] - 2026-12-23
+
+`0.16.0` was never published to npm, so upgrading from `0.15.0` also brings in the changes listed under it below.
+
+### Fixed
+
+- The OAuth2 access token is now reused until 30 seconds before it expires. Previously every API call requested a new one.
+- `config.init` with a different client ID, client secret, environment or `platform` setting never reuses the token of the previous configuration.
+
+## [0.16.0] - 2026-12-02
+
+### Added
+
+- `ErrorType.DASHBOARD_PASSKEY_RECENTLY_RECOVERED` (`ERROR_TYPE_DASHBOARD_PASSKEY_RECENTLY_RECOVERED`), so `errorTypeEquals` recognises the API's newest error type.
+
+### Removed
+
+- Test fixtures (`dist/services/testdata/`) and two generated proto modules the SDK never used (`dist/lib/proto/common/v1/`) are no longer in the package. Neither was reachable through the package's `exports`, so nothing changes for code that imports `@jamm-pay/node-sdk`.
+
 ## [0.15.0] - 2026-11-19
 
 ### Added

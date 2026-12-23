@@ -1,6 +1,6 @@
 coverage
 dist
 node_modules
-node-sdk
 report
 temp
+.DS_Store

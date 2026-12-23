@@ -1,7 +1,10 @@
-import config, { registerOAuth2Reset } from "./config";
+import config, { registerOAuth2Reset, type Config } from "./config";
 
-let tokenCache: TokenResponse | undefined;
-let pendingTokenRequest: Promise<string> | null = null;
+const EXPIRY_BUFFER_SECONDS = 30;
+const DEFAULT_LIFETIME_SECONDS = 300;
+
+let tokenCache: CachedToken | undefined;
+let pendingTokenRequest: { owner: string; response: Promise<TokenResponse> } | null = null;
 
 // Clear token cache when config is reset (e.g. re-init with different credentials)
 registerOAuth2Reset(() => {
@@ -12,7 +15,24 @@ registerOAuth2Reset(() => {
 interface TokenResponse {
   access_token: string;
   token_type: string;
-  expires_in: number;
+  expires_in?: number;
+}
+
+interface CachedToken {
+    owner: string;
+    accessToken: string;
+    renewAt: number;
+}
+
+function tokenOwner(conf: Config): string {
+    return JSON.stringify([conf.api.url, conf.oauth2.url, conf.clientId, conf.clientSecret]);
+}
+
+function reusableMs(expiresIn: unknown): number {
+    const seconds = Number(expiresIn);
+    const lifetime = Number.isFinite(seconds) && seconds > 0 ? seconds : DEFAULT_LIFETIME_SECONDS;
+
+    return (lifetime - Math.min(EXPIRY_BUFFER_SECONDS, lifetime / 2)) * 1000;
 }
 
 /**
@@ -23,31 +43,41 @@ interface TokenResponse {
  * @returns OAuth2 access token
  */
 async function getAccessToken(): Promise<string> {
+    const conf = config.get();
+    const owner = tokenOwner(conf);
 
-    if (tokenCache) {
-        const now = Date.now() - 1000 * 30; // 30 seconds buffer
-        if (tokenCache.expires_in > now) {
-            return tokenCache.access_token;
-        }
+    if (tokenCache?.owner === owner && Date.now() < tokenCache.renewAt) {
+        return tokenCache.accessToken;
     }
 
     // Prevent concurrent token fetches — reuse the in-flight request
-    if (pendingTokenRequest) {
-        return pendingTokenRequest;
+    if (pendingTokenRequest?.owner === owner) {
+        return (await pendingTokenRequest.response).access_token;
     }
 
-    pendingTokenRequest = fetchNewToken();
+    const request = { owner, response: fetchNewToken(conf) };
+    pendingTokenRequest = request;
 
     try {
-        return await pendingTokenRequest;
+        const token = await request.response;
+
+        if (pendingTokenRequest === request && token.access_token) {
+            tokenCache = {
+                owner,
+                accessToken: token.access_token,
+                renewAt: Date.now() + reusableMs(token.expires_in),
+            };
+        }
+
+        return token.access_token;
     } finally {
-        pendingTokenRequest = null;
+        if (pendingTokenRequest === request) {
+            pendingTokenRequest = null;
+        }
     }
 }
 
-async function fetchNewToken(): Promise<string> {
-    const conf = config.get();
-
+async function fetchNewToken(conf: Config): Promise<TokenResponse> {
     const basicAuth = Buffer.from(`${conf.clientId}:${conf.clientSecret}`).toString('base64');
 
     const body = new URLSearchParams({
@@ -70,9 +100,7 @@ async function fetchNewToken(): Promise<string> {
         throw new Error(`Error fetching token, error code: ${response.status}, error message: ${data}`);
     }
 
-    tokenCache = data as TokenResponse;
-
-    return tokenCache.access_token;
+    return data as TokenResponse;
 }
 
 function reset(): void {

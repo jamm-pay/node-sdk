@@ -904,11 +904,7 @@ export type Bank = Message<"api.v1.Bank"> & {
   registrationAvailable: boolean;
 
   /**
-   * True when bank is operating, false when its not.
-   * Core UI is expected to navigate user to out-of-service page when this flag is set to false.
-   *
-   * See Figma for more information:
-   * https://www.figma.com/design/7cabcqjzvKl9IwzvJCuQEW/Jamm-%CE%B2-UI-design?node-id=304-11253&t=oyEUrdVtFOMV9xut-4
+   * True when bank is operating, false when it's not.
    *
    * @generated from field: bool operating = 99;
    */
@@ -1010,11 +1006,7 @@ export type BankJson = {
   registrationAvailable?: boolean;
 
   /**
-   * True when bank is operating, false when its not.
-   * Core UI is expected to navigate user to out-of-service page when this flag is set to false.
-   *
-   * See Figma for more information:
-   * https://www.figma.com/design/7cabcqjzvKl9IwzvJCuQEW/Jamm-%CE%B2-UI-design?node-id=304-11253&t=oyEUrdVtFOMV9xut-4
+   * True when bank is operating, false when it's not.
    *
    * @generated from field: bool operating = 99;
    */
@@ -1033,15 +1025,11 @@ export const BankSchema: GenMessage<Bank, BankJson> = /*@__PURE__*/
  * This message originates from business contract between Jamm and Banks, and it does not contain
  * any customer context (e.g. how much amount can customer pay when they already made purchase within a day)
  *
- * See Google Spreadsheet for more information:
- * https://docs.google.com/spreadsheets/d/1sxklqXzTGt-E7FgXB801d12Az8pbpZgs/edit?gid=1684227518#gid=1684227518
- *
  * @generated from message api.v1.BankQuota
  */
 export type BankQuota = Message<"api.v1.BankQuota"> & {
   /**
    * Maximum amount of money that can be transferred in a single transaction, when customer has completed KYC.
-   * Corresponds to Bankpay PaymentType=02 (非対面都度決済)
    *
    * @generated from field: int32 offline_purchase_limit_per_charge_with_kyc = 1;
    */
@@ -1049,7 +1037,6 @@ export type BankQuota = Message<"api.v1.BankQuota"> & {
 
   /**
    * Maximum amount of money that can be transferred in a single transaction, when customer has not completed KYC.
-   * Corresponds to Bankpay PaymentType=02 (非対面都度決済)
    *
    * @generated from field: int32 offline_purchase_limit_per_charge_without_kyc = 2;
    */
@@ -1057,7 +1044,6 @@ export type BankQuota = Message<"api.v1.BankQuota"> & {
 
   /**
    * Maximum amount of money that can be transferred in a single day, when customer has completed KYC.
-   * Corresponds to Bankpay PaymentType=02 (非対面都度決済)
    *
    * @generated from field: int32 offline_purchase_limit_per_day_with_kyc = 10;
    */
@@ -1065,7 +1051,6 @@ export type BankQuota = Message<"api.v1.BankQuota"> & {
 
   /**
    * Maximum amount of money that can be transferred in a single day, when customer has not completed KYC.
-   * Corresponds to Bankpay PaymentType=02 (非対面都度決済)
    *
    * @generated from field: int32 offline_purchase_limit_per_day_without_kyc = 11;
    */
@@ -1073,7 +1058,6 @@ export type BankQuota = Message<"api.v1.BankQuota"> & {
 
   /**
    * Maximum amount of money that can be transferred in a subscription transaction, when customer has completed KYC.
-   * Corresponds to Bankpay PaymentType=03 (継続課金)
    *
    * @generated from field: int32 subscription_purchase_limit_per_charge_with_kyc = 20;
    */
@@ -1081,7 +1065,6 @@ export type BankQuota = Message<"api.v1.BankQuota"> & {
 
   /**
    * Maximum amount of money that can be transferred in a subscription transaction, when customer has not completed KYC.
-   * Corresponds to Bankpay PaymentType=03 (継続課金)
    *
    * @generated from field: int32 subscription_purchase_limit_per_charge_without_kyc = 21;
    */
@@ -1089,7 +1072,6 @@ export type BankQuota = Message<"api.v1.BankQuota"> & {
 
   /**
    * Maximum amount of money that can be transferred in a single day in subscription transactions, when customer has completed KYC.
-   * Corresponds to Bankpay PaymentType=03 (継続課金)
    *
    * @generated from field: int32 subscription_purchase_limit_per_day_with_kyc = 30;
    */
@@ -1097,7 +1079,6 @@ export type BankQuota = Message<"api.v1.BankQuota"> & {
 
   /**
    * Maximum amount of money that can be transferred in a single day in subscription transactions, when customer has not completed KYC.
-   * Corresponds to Bankpay PaymentType=03 (継続課金)
    *
    * @generated from field: int32 subscription_purchase_limit_per_day_without_kyc = 31;
    */
@@ -1109,15 +1090,11 @@ export type BankQuota = Message<"api.v1.BankQuota"> & {
  * This message originates from business contract between Jamm and Banks, and it does not contain
  * any customer context (e.g. how much amount can customer pay when they already made purchase within a day)
  *
- * See Google Spreadsheet for more information:
- * https://docs.google.com/spreadsheets/d/1sxklqXzTGt-E7FgXB801d12Az8pbpZgs/edit?gid=1684227518#gid=1684227518
- *
  * @generated from message api.v1.BankQuota
  */
 export type BankQuotaJson = {
   /**
    * Maximum amount of money that can be transferred in a single transaction, when customer has completed KYC.
-   * Corresponds to Bankpay PaymentType=02 (非対面都度決済)
    *
    * @generated from field: int32 offline_purchase_limit_per_charge_with_kyc = 1;
    */
@@ -1125,7 +1102,6 @@ export type BankQuotaJson = {
 
   /**
    * Maximum amount of money that can be transferred in a single transaction, when customer has not completed KYC.
-   * Corresponds to Bankpay PaymentType=02 (非対面都度決済)
    *
    * @generated from field: int32 offline_purchase_limit_per_charge_without_kyc = 2;
    */
@@ -1133,7 +1109,6 @@ export type BankQuotaJson = {
 
   /**
    * Maximum amount of money that can be transferred in a single day, when customer has completed KYC.
-   * Corresponds to Bankpay PaymentType=02 (非対面都度決済)
    *
    * @generated from field: int32 offline_purchase_limit_per_day_with_kyc = 10;
    */
@@ -1141,7 +1116,6 @@ export type BankQuotaJson = {
 
   /**
    * Maximum amount of money that can be transferred in a single day, when customer has not completed KYC.
-   * Corresponds to Bankpay PaymentType=02 (非対面都度決済)
    *
    * @generated from field: int32 offline_purchase_limit_per_day_without_kyc = 11;
    */
@@ -1149,7 +1123,6 @@ export type BankQuotaJson = {
 
   /**
    * Maximum amount of money that can be transferred in a subscription transaction, when customer has completed KYC.
-   * Corresponds to Bankpay PaymentType=03 (継続課金)
    *
    * @generated from field: int32 subscription_purchase_limit_per_charge_with_kyc = 20;
    */
@@ -1157,7 +1130,6 @@ export type BankQuotaJson = {
 
   /**
    * Maximum amount of money that can be transferred in a subscription transaction, when customer has not completed KYC.
-   * Corresponds to Bankpay PaymentType=03 (継続課金)
    *
    * @generated from field: int32 subscription_purchase_limit_per_charge_without_kyc = 21;
    */
@@ -1165,7 +1137,6 @@ export type BankQuotaJson = {
 
   /**
    * Maximum amount of money that can be transferred in a single day in subscription transactions, when customer has completed KYC.
-   * Corresponds to Bankpay PaymentType=03 (継続課金)
    *
    * @generated from field: int32 subscription_purchase_limit_per_day_with_kyc = 30;
    */
@@ -1173,7 +1144,6 @@ export type BankQuotaJson = {
 
   /**
    * Maximum amount of money that can be transferred in a single day in subscription transactions, when customer has not completed KYC.
-   * Corresponds to Bankpay PaymentType=03 (継続課金)
    *
    * @generated from field: int32 subscription_purchase_limit_per_day_without_kyc = 31;
    */
@@ -1407,9 +1377,6 @@ export type BankAssets = Message<"api.v1.BankAssets"> & {
   /**
    * Contains URL to the terms of service of the bank.
    *
-   * See Figma for more information:
-   * https://www.figma.com/design/7cabcqjzvKl9IwzvJCuQEW/Jamm-%CE%B2-UI-design?node-id=174-10898&t=oyEUrdVtFOMV9xut-4
-   *
    * @generated from field: string terms_url = 10;
    */
   termsUrl: string;
@@ -1446,9 +1413,6 @@ export type BankAssetsJson = {
 
   /**
    * Contains URL to the terms of service of the bank.
-   *
-   * See Figma for more information:
-   * https://www.figma.com/design/7cabcqjzvKl9IwzvJCuQEW/Jamm-%CE%B2-UI-design?node-id=174-10898&t=oyEUrdVtFOMV9xut-4
    *
    * @generated from field: string terms_url = 10;
    */

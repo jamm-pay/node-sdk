@@ -339,9 +339,10 @@ export default {
    *
    * This is the recommended entry point: verification cannot be accidentally skipped,
    * and it is not broken by JSON re-serialization. The backend signs the raw `content`
-   * bytes it transmits (Go's encoder HTML-escapes `&` `<` `>` as `&` `<`
-   * `>`); this slices that raw `content` substring out of the body verbatim and
-   * HMACs it, rather than re-serializing the parsed object.
+   * bytes it transmits (on API version 2026-08-26 they escape `&` `<` `>` as `\u0026`
+   * `\u003c` `\u003e`; later versions may send them unescaped); this slices that raw
+   * `content` substring out of the body verbatim and HMACs it, rather than
+   * re-serializing the parsed object.
    *
    * Only `content` is covered by the signature. The envelope fields `id`, `event_type`
    * and `created_at` are not authenticated: `event_type` only selects which message
